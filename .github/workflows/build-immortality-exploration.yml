@@ -2,6 +2,9 @@ name: Build Immortality Exploration APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - mod/immortality-exploration
 
 permissions:
   contents: read
