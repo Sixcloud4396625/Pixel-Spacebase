@@ -210,6 +210,11 @@ public class Hero extends Char {
     // for enemies we know we aren't seeing normally, resultign in better performance
     public ArrayList<Mob> mindVisionEnemies = new ArrayList<>();
 
+    // Exploration mode toggle. Kept as a method so Java does not flag the guarded code as unreachable.
+    private boolean isExplorationImmortal() {
+        return true;
+    }
+
     public Hero() {
         super();
         name = Messages.get(this, "name");
@@ -1310,7 +1315,7 @@ public class Hero extends Char {
     @Override
     public void damage(int dmg, Object src) {
         // Exploration mode: the hero ignores all incoming damage.
-        return;
+        if (isExplorationImmortal()) return;
         YRescueJourney journey = buff(YRescueJourney.class);
         if (journey != null && journey.phase == YRescueJourney.Phase.RESOLVING) return;
         if (buff(TimeFolder.timeStasis.class) != null)
@@ -1830,8 +1835,10 @@ public class Hero extends Char {
     @Override
     public void die(Object cause) {
         // Exploration mode: prevent all ordinary defeat and death handling.
-        HP = Math.max(1, HP);
-        return;
+        if (isExplorationImmortal()) {
+            HP = Math.max(1, HP);
+            return;
+        }
 
         curAction = null;
         YRescueJourney journey = buff(YRescueJourney.class);
@@ -1885,8 +1892,10 @@ public class Hero extends Char {
     // No body remains for a clone or a rescue.
     public void permanentDeath(Class<?> cause, String message) {
         // Exploration mode: scripted permanent-death routes are disabled too.
-        HP = Math.max(1, HP);
-        return;
+        if (isExplorationImmortal()) {
+            HP = Math.max(1, HP);
+            return;
+        }
         curAction = null;
         berserk = null;
         Actor.fixTime();
