@@ -54,6 +54,14 @@ public class WndGame extends Window {
             }
         });
 
+        addButton(new RedButton("Mod Menu") {
+            @Override
+            protected void onClick() {
+                hide();
+                GameScene.show(new WndModMenu());
+            }
+        });
+
         // Challenges window
         if (SpacebaseRun.challenges > 0) {
             addButton(new RedButton(Messages.get(this, "challenges")) {
