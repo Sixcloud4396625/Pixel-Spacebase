@@ -106,7 +106,7 @@ public class WndModMenu extends WndOptions {
         names.add("Back to categories");
         icons.add(null);
 
-        Image[] imageArray = icons.toArray(new Image[icons.size()]);
+        Image[] imageArray = icons.subList(0, entityCount).toArray(new Image[entityCount]);
         GameScene.show(new WndOptions(
                 kind == Kind.ITEM ? "Items" : kind == Kind.MOB ? "Mobs" : "Bosses",
                 "Page " + (page + 1) + " — select an entry to add it to the current level.",
@@ -122,12 +122,14 @@ public class WndModMenu extends WndOptions {
                     showPage(kind, page);
                 } else {
                     int navigationIndex = selected - entityCount;
-                    if (page > 0) {
-                        if (navigationIndex == 0) showPage(kind, page - 1);
-                        else GameScene.show(new WndModMenu());
+                    boolean hasPrevious = page > 0;
+                    boolean hasNext = end < source.length;
+                    if (hasPrevious && navigationIndex == 0) {
+                        showPage(kind, page - 1);
+                    } else if (hasNext && navigationIndex == (hasPrevious ? 1 : 0)) {
+                        showPage(kind, page + 1);
                     } else {
-                        if (end < source.length && navigationIndex == 0) showPage(kind, page + 1);
-                        else GameScene.show(new WndModMenu());
+                        GameScene.show(new WndModMenu());
                     }
                 }
             }
